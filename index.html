@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tienda Gótica Anime — E‑commerce de Merch</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts (góticas y legible) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b0b0c;
+            /* fondo casi negro */
+            --card: #0f1113;
+            --accent: #8b1e3f;
+            /* vino / gótico */
+            --muted: #a9a9a9;
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            background: radial-gradient(1000px 400px at 10% 10%, rgba(139, 30, 63, 0.08), transparent),
+                linear-gradient(0deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                var(--bg);
+            color: #eee;
+            font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding-bottom: 3rem;
+        }
+
+        /* Encabezado */
+        .site-brand {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: var(--accent);
+            text-shadow: 0 2px 12px rgba(139, 30, 63, 0.18);
+            font-size: 1.4rem;
+        }
+
+        header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04)
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent), transparent;
+            padding: 3.5rem 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.25rem;
+            margin-bottom: .25rem
+        }
+
+        .hero p {
+            color: var(--muted)
+        }
+
+        /* Tarjetas */
+        .product-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform .18s ease, box-shadow .18s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7)
+        }
+
+        .product-img-wrap {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px
+        }
+
+        .price {
+            color: var(--accent);
+            font-weight: 700
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: .9rem
+        }
+
+        /* Filtro y búsqueda */
+        .controls .form-control,
+        .controls .btn {
+            border-radius: 999px;
+        }
+
+        /* Carrito flotante */
+        .cart-btn {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 1050;
+            background: linear-gradient(180deg, rgba(139, 30, 63, 0.95), rgba(80, 10, 30, 0.95));
+            color: #fff;
+            border: 0;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .badge-cart {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #ffd6e0;
+            color: #381018
+        }
+
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 1.5rem 0;
+            color: var(--muted)
+        }
+
+        /* Responsive tweaks */
+        @media(min-width:992px) {
+            .product-img {
+                height: 240px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="container-fluid py-3">
+        <div class="container d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+                <div class="site-brand">NECRO-MERCH</div>
+                <div class="muted">Tienda gótica de merch anime</div>
+            </div>
+            <nav>
+                <button class="btn btn-sm btn-outline-light me-2 d-none d-md-inline" id="btn-toggle-theme">Tema</button>
+                <button class="btn btn-sm btn-outline-light" data-bs-toggle="modal" data-bs-target="#cartModal">Carrito
+                    <span id="nav-count" class="badge bg-light text-dark ms-1">0</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO & CONTROLS -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1>Moda oscura para otakus</h1>
+                    <p class="lead muted">Camisetas, figuras, pósters y accesorios con estética gótica y anime — edición
+                        limitada.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="controls d-flex gap-2">
+                        <input id="search" class="form-control form-control-sm"
+                            placeholder="Buscar producto, personaje...">
+                        <select id="filter" class="form-select form-select-sm w-auto">
+                            <option value="all">Todos</option>
+                            <option value="camiseta">Camisetas</option>
+                            <option value="figura">Figuras</option>
+                            <option value="poster">Pósters</option>
+                            <option value="accesorio">Accesorios</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <main class="container">
+        <div id="productsRow" class="row g-4">
+            <!-- JS renderiza aquí -->
+        </div>
+    </main>
+
+    <!-- CARRITO FLOTANTE -->
+    <button id="cartFloat" class="cart-btn" data-bs-toggle="modal" data-bs-target="#cartModal" title="Ver carrito">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-bag"
+            viewBox="0 0 16 16">
+            <path
+                d="M8 1a2 2 0 0 0-2 2v1H3.5A1.5 1.5 0 0 0 2 5.5v8A1.5 1.5 0 0 0 3.5 15h9A1.5 1.5 0 0 0 14 13.5v-8A1.5 1.5 0 0 0 12.5 4H10V3a2 2 0 0 0-2-2z" />
+        </svg>
+        <span id="cartBadge" class="position-absolute badge badge-cart rounded-pill">0</span>
+    </button>
+
+    <!-- MODAL CARRITO -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-dark text-light">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Tu carrito</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="cartBody">
+                    <!-- items -->
+                </div>
+                <div class="modal-footer border-0 d-flex justify-content-between">
+                    <div class="muted">Envío estimado: 3-7 días hábiles</div>
+                    <div>
+                        <strong id="cartTotal">$0.00</strong>
+                        <button id="checkoutBtn" class="btn btn-sm ms-2" onclick="checkout()">Pagar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="container mt-5">
+        <div class="row">
+            <div class="col-md-6">
+                <h6 class="site-brand">NECRO-MERCH</h6>
+                <p class="muted">Diseño gótico · Productos de anime · Envíos a todo Chile</p>
+            </div>
+            <div class="col-md-6 text-md-end muted">© <span id="year"></span> Necro‑Merch · Hecho con ☠️ y JS</div>
+        </div>
+    </footer>
+
+
+    <!-- Datos JSON de ejemplo (puedes modificar o reemplazar por una petición fetch) -->
+    <script>
+        const productsData = [
+            {
+                "id": "p1",
+                "title": "Camiseta 'Dark Sakura'",
+                "slug": "camiseta-dark-sakura",
+                "category": "camiseta",
+                "price": 19990,
+                "img": "https://picsum.photos/seed/camiseta1/600/600",
+                "desc": "Camiseta algodón 100% con estampado gótico inspirado en sakura oscura."
+            },
+            {
+                "id": "p2",
+                "title": "Figura 'Nocturne' 1/8",
+                "slug": "figura-nocturne",
+                "category": "figura",
+                "price": 64990,
+                "img": "https://picsum.photos/seed/figura1/600/600",
+                "desc": "Figura coleccionable con base ornamentada y detalles pintados a mano."
+            },
+            {
+                "id": "p3",
+                "title": "Póster 'Luna Carmesí'",
+                "slug": "poster-luna-carmesi",
+                "category": "poster",
+                "price": 8990,
+                "img": "https://picsum.photos/seed/poster1/600/600",
+                "desc": "Póster mate 300gsm, tamaño A2, ideal para decorar tu cuarto."
+            },
+            {
+                "id": "p4",
+                "title": "Collar 'Amanecer'",
+                "slug": "collar-amanecer",
+                "category": "accesorio",
+                "price": 12990,
+                "img": "https://picsum.photos/seed/accesorio1/600/600",
+                "desc": "Collar estilo gótico con dije esmaltado."
+            },
+            {
+                "id": "p5",
+                "title": "Camiseta 'Vampire Kiss'",
+                "slug": "camiseta-vampire-kiss",
+                "category": "camiseta",
+                "price": 20990,
+                "img": "https://picsum.photos/seed/camiseta2/600/600",
+                "desc": "Corte oversize y tela premium. Edición limitada."
+            }
+        ];
+    </script>
+
+    <!-- Lógica JS: render, filtro, carrito, persistencia -->
+    <script>
+        // Estado
+        let cart = JSON.parse(localStorage.getItem('necro_cart') || '[]');
+
+        // Utilidades
+        const formatCLP = (n) => n.toLocaleString('es-CL', { style: 'currency', currency: 'CLP' });
+
+        // Render de productos
+        function renderProducts(list) {
+            const row = document.getElementById('productsRow');
+            row.innerHTML = '';
+            if (list.length === 0) {
+                row.innerHTML = `<div class="col-12 text-center muted py-5">No se encontraron productos.</div>`;
+                return;
+            }
+            list.forEach(p => {
+                const col = document.createElement('div'); col.className = 'col-12 col-sm-6 col-lg-4';
+                col.innerHTML = `
+          <div class="product-card p-3 h-100 d-flex flex-column">
+            <div class="product-img-wrap mb-3">
+              <img src="${p.img}" alt="${p.title}" class="product-img">
+            </div>
+            <div class="mb-2">
+              <h5 class="mb-1">${p.title}</h5>
+              <div class="muted">${p.desc}</div>
+            </div>
+            <div class="mt-auto d-flex align-items-center justify-content-between">
+              <div>
+                <div class="price">${formatCLP(p.price)}</div>
+                <div class="muted">Categoria: ${p.category}</div>
+              </div>
+              <div>
+                <button class="btn btn-sm btn-outline-light me-2" onclick="addToCart('${p.id}')">Añadir</button>
+                <button class="btn btn-sm btn-light" onclick="quickView('${p.id}')">Ver</button>
+              </div>
+            </div>
+          </div>`;
+                row.appendChild(col);
+            })
+        }
+
+        // Filtros y búsqueda
+        function applyFilters() {
+            const q = document.getElementById('search').value.toLowerCase().trim();
+            const cat = document.getElementById('filter').value;
+            const filtered = productsData.filter(p => {
+                const matchQ = p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+                const matchCat = (cat === 'all') ? true : p.category === cat;
+                return matchQ && matchCat;
+            });
+            renderProducts(filtered);
+        }
+
+        // Carrito: añadir
+        function addToCart(id) {
+            const prod = productsData.find(p => p.id === id);
+            if (!prod) return;
+            const existing = cart.find(i => i.id === id);
+            if (existing) { existing.qty += 1; }
+            else { cart.push({ id: prod.id, title: prod.title, price: prod.price, qty: 1, img: prod.img }); }
+            saveCart();
+            showToast(`${prod.title} añadido al carrito`);
+            renderCartSummary();
+        }
+
+        function saveCart() {
+            localStorage.setItem('necro_cart', JSON.stringify(cart));
+            updateBadges();
+        }
+
+        function updateBadges() {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cartBadge').innerText = count;
+            document.getElementById('nav-count').innerText = count;
+        }
+
+        // Render modal carrito
+        function renderCartSummary() {
+            const body = document.getElementById('cartBody');
+            if (cart.length === 0) {
+                body.innerHTML = `<div class="text-center py-4 muted">Tu carrito está vacío.</div>`;
+                document.getElementById('cartTotal').innerText = formatCLP(0);
+                return;
+            }
+            let html = '<div class="list-group">';
+            cart.forEach(item => {
+                html += `
+          <div class="list-group-item bg-transparent border-0 d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <img src="${item.img}" width="64" height="64" style="object-fit:cover;border-radius:6px">
+              <div>
+                <div><strong>${item.title}</strong></div>
+                <div class="muted small">${formatCLP(item.price)} x ${item.qty}</div>
+              </div>
+            </div>
+            <div class="text-end">
+              <div><strong>${formatCLP(item.price * item.qty)}</strong></div>
+              <div class="mt-2">
+                <button class="btn btn-sm btn-outline-light" onclick="changeQty('${item.id}', -1)">-</button>
+                <button class="btn btn-sm btn-outline-light ms-1" onclick="changeQty('${item.id}', 1)">+</button>
+                <button class="btn btn-sm btn-link text-danger ms-2" onclick="removeFromCart('${item.id}')">Eliminar</button>
+              </div>
+            </div>
+          </div>`;
+            });
+            html += '</div>';
+            body.innerHTML = html;
+
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            document.getElementById('cartTotal').innerText = formatCLP(total);
+        }
+
+        function changeQty(id, delta) {
+            const it = cart.find(i => i.id === id); if (!it) return;
+            it.qty += delta; if (it.qty < 1) it.qty = 1;
+            saveCart(); renderCartSummary();
+        }
+        function removeFromCart(id) {
+            cart = cart.filter(i => i.id !== id); saveCart(); renderCartSummary();
+        }
+
+        function quickView(id) {
+            const p = productsData.find(x => x.id === id);
+            if (!p) return;
+            const html = `
+        <div class="text-center">
+          <img src="${p.img}" alt="${p.title}" class="img-fluid mb-3" style="max-height:360px;object-fit:cover;border-radius:8px">
+          <h4>${p.title}</h4>
+          <p class="muted">${p.desc}</p>
+          <p class="price">${formatCLP(p.price)}</p>
+          <div class="d-flex justify-content-center gap-2">
+            <button class="btn btn-light" onclick="addToCart('${p.id}'); bootstrap.Modal.getOrCreateInstance(document.getElementById('cartModal')).show();">Comprar</button>
+            <button class="btn btn-outline-light" data-bs-dismiss="modal">Cerrar</button>
+          </div>
+        </div>`;
+            const modal = new bootstrap.Modal(document.getElementById('cartModal'));
+            document.getElementById('cartBody').innerHTML = html;
+            document.getElementById('cartTotal').innerText = formatCLP(cart.reduce((s, i) => s + i.price * i.qty, 0));
+            modal.show();
+        }
+
+        function checkout() {
+            if (cart.length === 0) { showToast('No hay productos en el carrito'); return; }
+            // Simulación de pago
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            cart = []; saveCart(); renderCartSummary();
+            showToast('Pago simulado — Total: ' + formatCLP(total));
+            const m = bootstrap.Modal.getOrCreateInstance(document.getElementById('cartModal'));
+            setTimeout(() => m.hide(), 800);
+        }
+
+        // Mensajes simples (toast improvisado)
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.createElement('div');
+            el.className = 'position-fixed bottom-0 end-0 m-3 p-3 rounded-3';
+            el.style.zIndex = 1060; el.style.background = 'linear-gradient(90deg, rgba(139,30,63,0.95), rgba(40,10,30,0.95))';
+            el.innerHTML = `<div style="color:#fff;">${msg}</div>`;
+            document.body.appendChild(el);
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 400); }, 1800);
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').innerText = new Date().getFullYear();
+            renderProducts(productsData);
+            renderCartSummary();
+            updateBadges();
+
+            document.getElementById('search').addEventListener('input', applyFilters);
+            document.getElementById('filter').addEventListener('change', applyFilters);
+
+            // Tema (oscuro por defecto) — simple toggle que cambia variables
+            document.getElementById('btn-toggle-theme').addEventListener('click', () => {
+                document.body.classList.toggle('light-mode');
+                if (document.body.classList.contains('light-mode')) {
+                    document.body.style.background = '#f7f7f8'; document.body.style.color = '#111';
+                } else { document.body.style.background = 'radial-gradient(1000px 400px at 10% 10%, rgba(139,30,63,0.08), transparent), linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3)), var(--bg)'; document.body.style.color = '#eee'; }
+            });
+
+            // Cerrar modal limpia body y re-render de carrito por si cambió
+            const cartModal = document.getElementById('cartModal');
+            cartModal.addEventListener('hidden.bs.modal', () => { renderCartSummary(); updateBadges(); });
+
+        });
+    </script>
+
+    <!-- Bootstrap JS (Popper incluido) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
